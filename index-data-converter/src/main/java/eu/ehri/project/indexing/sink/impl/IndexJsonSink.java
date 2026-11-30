@@ -75,7 +75,7 @@ public class IndexJsonSink implements Sink<JsonNode> {
                     writeCount = 0;
                 }
             } catch (Exception e) {
-                throw new SinkException("Error updating Solr", e);
+                throw new SinkException("Error updating Solr: " + e.getMessage(), e);
             }
             try {
                 out.reset();
