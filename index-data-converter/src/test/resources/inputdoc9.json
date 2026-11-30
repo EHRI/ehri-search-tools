@@ -1,0 +1,88 @@
+[
+ {
+  "id": "vu-test",
+  "data": {
+   "identifier": "vu-test"
+  },
+  "type": "VirtualUnit",
+  "relationships": {
+   "describes": [
+    {
+     "id": "vu-test.eng",
+     "data": {
+      "name": "VU test",
+      "languageCode": "eng"
+     },
+     "type": "DocumentaryUnitDescription"
+    }
+   ],
+   "includesUnit": [
+    {
+     "id": "vu-test-u1",
+     "data": {
+      "identifier": "u1"
+     },
+     "type": "DocumentaryUnit",
+     "relationships": {
+      "heldBy": [
+       {
+        "id": "r1",
+        "data": {
+         "identifier": "r1"
+        },
+        "type": "Repository"
+       }
+      ],
+      "childOf": [
+       {
+        "id": "vu-test-u1-parent",
+        "data": {
+         "identifier": "u1-parent"
+        },
+        "type": "DocumentaryUnit"
+       }
+      ]
+     }
+    },
+    {
+     "id": "vu-test-u2",
+     "data": {
+      "identifier": "u2"
+     },
+     "type": "DocumentaryUnit",
+     "relationships": {
+      "heldBy": [
+       {
+        "id": "r1",
+        "data": {
+         "identifier": "r1"
+        },
+        "type": "Repository"
+       }
+      ]
+     }
+    }
+   ],
+   "isPartOf": [
+    {
+     "id": "vu-test-p1",
+     "data": {
+      "identifier": "p1"
+     },
+     "type": "VirtualUnit",
+     "relationships": {
+      "isPartOf": [
+       {
+        "id": "vu-test-p2",
+        "data": {
+         "identifier": "p2"
+        },
+        "type": "VirtualUnit"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+]

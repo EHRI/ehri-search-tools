@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
@@ -50,6 +51,12 @@ public class JsonConverter implements Converter<JsonNode, JsonNode> {
 
     // JSON mapper
     private static final ObjectMapper mapper = new ObjectMapper();
+
+    /**
+     * Relationships leading to an item's parents: the archival hierarchy
+     * for documentary units and others, and the hierarchy of virtual units.
+     */
+    private static final List<String> parentRelationships = ImmutableList.of("childOf", "isPartOf");
 
     // Languages for which we generate parallelFormsOfName for countries
     private static final List<String> parallelFormsLanguages = Lists.newArrayList(
@@ -167,6 +174,27 @@ public class JsonConverter implements Converter<JsonNode, JsonNode> {
     }
 
     /**
+     * Collect the IDs of an item's ancestors, nearest first, by following its
+     * parent relationships. Unlike a recursive JSON path this ignores other
+     * nested items, such as the units a virtual unit includes.
+     *
+     * @param node The item's JSON node
+     * @return A list of ancestor IDs
+     */
+    static List<String> ancestorIds(JsonNode node) {
+        List<String> ids = Lists.newArrayList();
+        for (String rel : parentRelationships) {
+            for (JsonNode parent : node.path("relationships").path(rel)) {
+                if (parent.hasNonNull("id")) {
+                    ids.add(parent.get("id").asText());
+                    ids.addAll(ancestorIds(parent));
+                }
+            }
+        }
+        return ids;
+    }
+
+    /**
      * Get data for non-described items.
      *
      * @param node The item's JSON node
@@ -191,6 +219,11 @@ public class JsonConverter implements Converter<JsonNode, JsonNode> {
                     // Intentionally ignore missing paths.
                 }
             }
+        }
+
+        List<String> ancestors = ancestorIds(node);
+        if (!ancestors.isEmpty()) {
+            data.put("ancestorIds", ancestors);
         }
 
         // Any keys in the 'data' section are indexed in dynamic fields

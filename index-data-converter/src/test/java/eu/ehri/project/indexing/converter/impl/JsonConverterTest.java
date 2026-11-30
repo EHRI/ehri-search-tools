@@ -25,10 +25,10 @@ public class JsonConverterTest {
 
     private static final List<String> inputResources = ImmutableList.of(
             "inputdoc1.json", "inputdoc2.json", "inputdoc3.json", "inputdoc4.json", "inputdoc5.json",
-            "inputdoc1.json", "inputdoc2.json", "inputdoc6.json", "inputdoc7.json", "inputdoc8.json"
+            "inputdoc1.json", "inputdoc2.json", "inputdoc6.json", "inputdoc7.json", "inputdoc8.json", "inputdoc9.json"
     );
 
-    private static final List<Integer> expectedNodeCount = ImmutableList.of(1, 2, 1, 1, 1, 1, 2, 1, 1, 1);
+    private static final List<Integer> expectedNodeCount = ImmutableList.of(1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1);
 
     private static final ImmutableList<ImmutableMap<String, Object>> expected = ImmutableList.of(
             ImmutableMap.of(
@@ -87,6 +87,12 @@ public class JsonConverterTest {
                     "name", "Argentina",
                     "parallelFormsOfName", Lists.newArrayList("Argentinien","Argentine","Argentina","Argentina","Argentinië","Argentyna","Argentina","Argentína","Аргентина","Аргентина","ארגנטינה","Argentina"),
                     "type", "Country"
+            ),
+            ImmutableMap.of(
+                    "itemId", "vu-test",
+                    "parentId", Lists.newArrayList("vu-test-p1"),
+                    "ancestorIds", Lists.newArrayList("vu-test-p1", "vu-test-p2"),
+                    "includedUnitIds", Lists.newArrayList("vu-test-u1", "vu-test-u2")
             )
     );
 
