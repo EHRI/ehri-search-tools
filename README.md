@@ -34,7 +34,21 @@ mvn package -pl solr-config # will generate the tar solr-config/target/solr-conf
 The `fabfile.py` handles some deployment tasks, viewable by running `fab --list`. These include:
 
 ```
-    deploy          Deploy the indexer tool, copy the Solr config, set the permissions
-    copy-solr-core  Copy the Solr lib, plus core config files to the server
-    reload          Reload Solr config files by restarting the portal core.
+    deploy          Build and deploy the indexer and the Solr config (to --solr-host if given)
+    deploy-indexer  Build and deploy the indexer jar to the Portal host
+    deploy-solr     Build and deploy the Solr config (to --solr-host if given), then reload the core
+    reload          Reload the portal core
+    status          Get the portal core's status
 ```
+
+The indexer goes to `/opt/docview/bin/indexer.jar` on the Portal host, and the
+Solr config to the core in `/var/solr/data/docview` on the Solr host. When Solr
+is on a separate server, give it with `--solr-host`:
+
+```
+fab -H ehri-stage-03 deploy                               # both on one host
+fab -H ehri-portal-02 deploy --solr-host ehri-solr-03     # Solr elsewhere
+```
+
+Both directories are set up by the EHRI IaC Ansible roles to be writable by
+the `webadm` group, so you need to be a member of it, but don't need sudo.
